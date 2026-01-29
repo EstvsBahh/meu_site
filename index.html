@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8" />
+  <title>Lista de Tarefas</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+  <div class="top-logo">
+    <img src="eldorado.png" alt="Eldorado Brasil" />
+  </div>
+
+  <main class="shell">
+
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-dot"></div>
+        <div class="brand-text">
+          <strong>Eldorado Brasil</strong>
+          <span>Gerenciador</span>
+        </div>
+      </div>
+
+<nav class="nav">
+  <button class="nav-btn active" data-view="tasks">Lista de tarefas</button>
+  <button class="nav-btn" data-view="calendar">Calendário</button>
+  <button class="nav-btn" data-view="kanban">Kanban</button>
+  <button class="nav-btn" data-view="tags">Etiquetas</button>
+  <button class="nav-btn" data-view="productivity">Produtividade</button>
+  <button class="nav-btn" data-view="dashboard">Dashboard</button>
+</nav>
+
+
+      <div class="sidebar-foot">
+        <small>Gerenciador • Bárbara Esteves</small>
+      </div>
+    </aside>
+
+    <section class="content">
+
+      <header class="topbar">
+        <div>
+          <h1 class="title">Tarefas</h1>
+          <p class="subtitle">Eldorado Brasil</p>
+        </div>
+
+        <div class="topbar-right">
+          <span class="pill" id="nowInfo">—</span>
+        </div>
+      </header>
+
+      <section class="view active" id="view-tasks">
+
+        <section class="input-area">
+          <input id="taskInput" placeholder="Adicionar nova tarefa..." />
+
+          <select id="priorityInput" aria-label="Prioridade">
+            <option value="low">Prioridade Baixa</option>
+            <option value="medium" selected>Prioridade Média</option>
+            <option value="high">Prioridade Alta</option>
+          </select>
+
+          <input id="tagInput" placeholder="Etiqueta (ex: Casa, Trabalho...)" />
+
+          <select id="statusInput" aria-label="Status">
+            <option value="planned" selected>Planejado</option>
+            <option value="doing">Em andamento</option>
+            <option value="blocked">Aguardando</option>
+            <option value="done">Concluído</option>
+          </select>
+
+          <input id="dateInput" type="date" aria-label="Data" />
+
+          <button id="addBtn">Adicionar</button>
+        </section>
+
+        <section class="toolbar">
+          <div class="filters">
+            <button class="filter-btn active" data-filter="all">Todas</button>
+            <button class="filter-btn" data-filter="active">Ativas</button>
+            <button class="filter-btn" data-filter="done">Concluídas</button>
+          </div>
+
+          <div class="tag-filters" id="tagFilters"></div>
+
+          <div class="toolbar-right">
+            <span id="counter">0 pendentes</span>
+            <button id="clearDone" class="danger-btn">Limpar</button>
+          </div>
+        </section>
+
+        <section class="list-area">
+          <ul id="list"></ul>
+        </section>
+
+      </section>
+
+      <section class="view" id="view-dashboard">
+        <div class="grid-cards">
+          <div class="card">
+            <h3>Total</h3>
+            <p class="big" id="dashTotal">0</p>
+            <span class="muted">tarefas cadastradas</span>
+          </div>
+          <div class="card">
+            <h3>Pendentes</h3>
+            <p class="big" id="dashPending">0</p>
+            <span class="muted">não concluídas</span>
+          </div>
+          <div class="card">
+            <h3>Concluídas</h3>
+            <p class="big" id="dashDone">0</p>
+            <span class="muted">finalizadas</span>
+          </div>
+          <div class="card">
+            <h3>Alta prioridade</h3>
+            <p class="big" id="dashHigh">0</p>
+            <span class="muted">nível crítico</span>
+          </div>
+        </div>
+
+        <div class="card wide">
+          <h3>Status das tarefas</h3>
+          <div class="status-bars" id="statusBars"></div>
+        </div>
+      </section>
+
+      <section class="view" id="view-kanban">
+        <div class="kanban">
+          <div class="kcol" data-drop="planned">
+            <div class="khead">
+              <strong>Planejado</strong>
+              <span class="kcount" id="kPlanned">0</span>
+            </div>
+            <div class="kbody" id="kcol-planned"></div>
+          </div>
+
+          <div class="kcol" data-drop="doing">
+            <div class="khead">
+              <strong>Em andamento</strong>
+              <span class="kcount" id="kDoing">0</span>
+            </div>
+            <div class="kbody" id="kcol-doing"></div>
+          </div>
+
+          <div class="kcol" data-drop="blocked">
+            <div class="khead">
+              <strong>Aguardando</strong>
+              <span class="kcount" id="kBlocked">0</span>
+            </div>
+            <div class="kbody" id="kcol-blocked"></div>
+          </div>
+
+          <div class="kcol" data-drop="done">
+            <div class="khead">
+              <strong>Concluído</strong>
+              <span class="kcount" id="kDone">0</span>
+            </div>
+            <div class="kbody" id="kcol-done"></div>
+          </div>
+        </div>
+
+        <p class="hint">Dica: arraste os cards entre as colunas para mudar o status.</p>
+      </section>
+
+      <section class="view" id="view-calendar">
+        <div class="card wide">
+          <h3>Calendário de tarefas (por data)</h3>
+          <p class="muted">Mostra tarefas agrupadas pela data definida ao criar.</p>
+          <div id="calendarList" class="calendar-list"></div>
+        </div>
+      </section>
+
+      <section class="view" id="view-tags">
+        <div class="card wide">
+          <h3>Etiquetas</h3>
+          <p class="muted">As etiquetas aparecem automaticamente conforme você cria tarefas.</p>
+          <div id="tagsTable" class="tags-table"></div>
+        </div>
+      </section>
+
+      <section class="view" id="view-productivity">
+        <div class="grid-cards">
+          <div class="card">
+            <h3>Conclusões hoje</h3>
+            <p class="big" id="prodToday">0</p>
+            <span class="muted">baseado na data de conclusão</span>
+          </div>
+          <div class="card">
+            <h3>Últimos 7 dias</h3>
+            <p class="big" id="prod7">0</p>
+            <span class="muted">tarefas concluídas</span>
+          </div>
+          <div class="card">
+            <h3>Mais usada</h3>
+            <p class="big" id="prodTopTag">—</p>
+            <span class="muted">etiqueta dominante</span>
+          </div>
+          <div class="card">
+            <h3>Ritmo</h3>
+            <p class="big" id="prodRate">—</p>
+            <span class="muted">média / dia (7d)</span>
+          </div>
+        </div>
+
+        <div class="card wide">
+          <h3>Concluídas (últimos 7 dias)</h3>
+          <div class="mini-bars" id="prodBars"></div>
+        </div>
+      </section>
+
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
